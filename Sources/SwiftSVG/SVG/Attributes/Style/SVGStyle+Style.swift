@@ -34,13 +34,13 @@ public extension Fill {
 
 public extension SVGStyle {
     var fill: Shading {
-        let resolver = SVGColorResolver()
+        let resolver = SVGShadingResolver()
 
-        guard let fill = self["fill"], let color = resolver.color(from: fill) else {
+        guard let fill = self["fill"], let shading = resolver.resolve(from: fill) else {
             return .default
         }
 
-        return .color(color)
+        return shading
     }
 
     var fillOpacity: Fill.Opacity {
@@ -67,13 +67,13 @@ public extension SVGStyle {
 
 public extension SVGStyle {
     var stroke: Shading {
-        let resolver = SVGColorResolver()
+        let resolver = SVGShadingResolver()
 
-        guard let stroke = self["stroke"], let color = resolver.color(from: stroke) else {
+        guard let stroke = self["stroke"], let shading = resolver.resolve(from: stroke) else {
             return .none
         }
 
-        return .color(color)
+        return shading
     }
 
     var strokeOpacity: Stroke.Opacity {

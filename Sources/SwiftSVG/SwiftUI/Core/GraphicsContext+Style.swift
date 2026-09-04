@@ -16,7 +16,7 @@ public extension GraphicsContext.Shading {
 
     init(_ shading: Shading) {
         switch shading {
-        case .none:
+        case .none, .url:
             self = .color(Color.clear)
         case let .color(color):
             let color = Color(color)

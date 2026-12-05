@@ -39,10 +39,7 @@ jobs:
         run: mkdir pages 
 
       - name: Generate DocC SwiftSVG
-        run: mkdir ./pages/swiftsvg && swift package --allow-writing-to-directory ./.docs generate-documentation --target SwiftSVG --output-path ./.docs --disable-indexing --transform-for-static-hosting --hosting-base-path swift-svg/swiftsvg
-
-      - name: Copy generated content into pages dir
-        run: cp -r ./.docs/* ./pages/swiftsvg
+        run: swift package --allow-writing-to-directory ./.docs generate-documentation --target SwiftSVG --output-path ./.docs --disable-indexing --transform-for-static-hosting --hosting-base-path swift-svg
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
@@ -51,7 +48,7 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           # Upload entire repository
-          path: 'pages'
+          path: '.docs'
 
       - name: Deploy to GitHub Pages
         id: deployment

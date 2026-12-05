@@ -112,19 +112,17 @@ extension DrawableRender {
             draw(context: context, path: path, style: style)
         }
 
-        if let use = drawable[Use.self] {
-            if var refDrawable = root.find(by: use.href) {
-                let resolver = LengthUnitResolver(bounds: bounds)
-                let (x, y) = resolver.resolve(x: use.x, y: use.y)
+        if let use = drawable[Use.self], var refDrawable = root.find(by: use.href) {
+            let resolver = LengthUnitResolver(bounds: bounds)
+            let (x, y) = resolver.resolve(x: use.x, y: use.y)
 
-                context.saveGState()
-                let transform = CGAffineTransform(translationX: x, y: y)
-                context.concatenate(transform)
+            context.saveGState()
+            let transform = CGAffineTransform(translationX: x, y: y)
+            context.concatenate(transform)
 
-                refDrawable.style = drawable.style
-                draw(context: context, drawable: refDrawable)
-                context.restoreGState()
-            }
+            refDrawable.style = drawable.style
+            draw(context: context, drawable: refDrawable)
+            context.restoreGState()
         }
 
         draw(context: context, drawables: drawable.childs)

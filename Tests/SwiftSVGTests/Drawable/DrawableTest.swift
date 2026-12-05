@@ -7,13 +7,13 @@ import Testing
 
 struct DrawableTest {
     @Test func `is type of`() {
-        let drawable = Drawable<Int>(String.self, style: .default)
+        let drawable = Drawable(type: DrawablePath(), style: .default)
 
-        #expect(drawable.isTypeOf(String.self))
+        #expect(drawable.isTypeOf(DrawablePath.self))
     }
 
     @Test func `subscript`() {
-        var drawable = Drawable<Int>(type: "none", style: .default)
+        var drawable = Drawable(type: DrawablePath(), style: .default)
 
         drawable[String.self] = "Hello"
 
@@ -26,7 +26,7 @@ struct DrawableTest {
     }
 
     @Test func group() {
-        let group = Drawable<String>.group(style: .default, childs: [])
+        let group = Drawable.group(style: .default, childs: [])
 
         #expect(group.isGroup == true)
     }

@@ -2,8 +2,6 @@
 //  Created by Kurlovich Vitali on 8/9/26.
 //
 
-import Playgrounds
-
 public extension Stroke {
     /// The stroke-miterlimit attribute is a presentation attribute defining a limit on the ratio of the miter length to the stroke-width used to draw a miter join. When the limit is exceeded, the join is converted from a miter to a bevel.
     ///

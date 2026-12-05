@@ -147,12 +147,7 @@ final class SVGParserDelegate: NSObject, XMLParserDelegate {
     }
 
     private func append<T: SVGElement>(tag _: T.Type) {
-        guard let tag = stack.popLast() as? T else {
-            assertionFailure()
-            return
-        }
-
-        guard var parent = stack.popLast() else {
+        guard let tag = stack.popLast() as? T, var parent = stack.popLast() else {
             assertionFailure()
             return
         }

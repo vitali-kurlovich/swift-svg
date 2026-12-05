@@ -14,11 +14,7 @@ struct SVGPathCommandsIterator<S: StringProtocol>: IteratorProtocol {
     mutating func next() -> PathElement? {
         _ = scanner.skip(in: .whitespacesNewlinesAndCommma)
 
-        guard let char = scanner.nextChar() else {
-            return nil
-        }
-
-        guard let command = SVGPathCommand(rawValue: char) else {
+        guard let char = scanner.nextChar(), let command = SVGPathCommand(rawValue: char) else {
             return nil
         }
 

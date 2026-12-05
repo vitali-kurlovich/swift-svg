@@ -30,15 +30,7 @@ public extension SVGColorResolver {
         let hex = hex.dropFirst()
 
         if hex.count == 3 {
-            guard let red = UInt8(hex.dropLast(2), radix: 16) else {
-                return nil
-            }
-
-            guard let green = UInt8(hex.dropFirst(1).dropLast(1), radix: 16) else {
-                return nil
-            }
-
-            guard let blue = UInt8(hex.dropFirst(2), radix: 16) else {
+            guard let red = UInt8(hex.dropLast(2), radix: 16), let green = UInt8(hex.dropFirst(1).dropLast(1), radix: 16), let blue = UInt8(hex.dropFirst(2), radix: 16) else {
                 return nil
             }
 

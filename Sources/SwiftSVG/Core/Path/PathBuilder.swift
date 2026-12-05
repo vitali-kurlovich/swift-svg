@@ -316,9 +316,9 @@ public extension PathBuilder {
         let cy = sinPhi * cxp + cosPhi * cyp + (currentPoint.y + endPoint.y) / 2.0
         let center = CGPoint(x: cx, y: cy)
 
-        /// -------------------------------------------------------------
-        /// Step 4: Compute Start Angle & Delta Angle
-        /// -------------------------------------------------------------
+        // -------------------------------------------------------------
+        // Step 4: Compute Start Angle & Delta Angle
+        // -------------------------------------------------------------
         func vectorAngle(u: CGPoint, v: CGPoint) -> CGFloat {
             let dot = u.x * v.x + u.y * v.y
             let len = sqrt(u.x * u.x + u.y * u.y) * sqrt(v.x * v.x + v.y * v.y)

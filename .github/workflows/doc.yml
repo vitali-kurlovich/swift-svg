@@ -35,9 +35,6 @@ jobs:
       - name: Latest Swift
         uses: SwiftyLab/setup-swift@latest
       
-      - name: Make dir for static content
-        run: mkdir pages 
-
       - name: Generate DocC SwiftSVG
         run: swift package --allow-writing-to-directory ./.docs generate-documentation --target SwiftSVG --output-path ./.docs --disable-indexing --transform-for-static-hosting --hosting-base-path swift-svg
 

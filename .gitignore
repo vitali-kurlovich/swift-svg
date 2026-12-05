@@ -105,3 +105,4 @@ Package.resolved
 .build/
 
 .DS_Store
+.docs
